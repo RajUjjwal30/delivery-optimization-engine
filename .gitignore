@@ -1,0 +1,57 @@
+# =========================
+# Go Binaries & Build Files
+# =========================
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+
+# Build folders
+/bin/
+/dist/
+
+# Coverage files
+coverage.out
+*.coverprofile
+
+# =========================
+# Environment Files
+# =========================
+.env
+.env.local
+
+# =========================
+# Logs
+# =========================
+*.log
+
+# =========================
+# MacOS Files
+# =========================
+.DS_Store
+
+# =========================
+# GoLand / IntelliJ
+# =========================
+.idea/
+*.iml
+
+# =========================
+# Temporary Files
+# =========================
+tmp/
+temp/
+*.swp
+
+# =========================
+# Air Live Reload
+# =========================
+.air/
+
+# =========================
+# Docker Persistent Data
+# =========================
+docker-data/

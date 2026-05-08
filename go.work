@@ -1,0 +1,2 @@
+go 1.26.2
+use services/order-service
