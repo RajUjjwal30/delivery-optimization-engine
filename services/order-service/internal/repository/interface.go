@@ -13,5 +13,5 @@ type OrderRepository interface {
 
 	GetByUserID(ctx context.Context, userID string) ([]*model.Order, error)
 
-	UpdateStatus(ctx context.Context, id string, status string) error
+	UpdateStatus(ctx context.Context, id string, status string) (int64, error)
 }
