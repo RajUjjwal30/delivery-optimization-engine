@@ -6,7 +6,7 @@ import (
 	"go.mongodb.org/mongo-driver/v2/bson"
 )
 
-type driver struct {
+type Driver struct {
 	ID             bson.ObjectID  `bson:"_id,omitempty" json:"id"`
 	Name           string         `bson:"name" json:"name"`
 	Phone          string         `bson:"phone" json:"phone"`
@@ -56,15 +56,15 @@ type DriverResponse struct {
 	Location       DriverLocation `json:"location"`
 }
 
-//func (d *Driver) ToResponse() *DriverResponse {
-//	return &DriverResponse{
-//		ID:             d.ID.Hex(),
-//		Name:           d.Name,
-//		Phone:          d.Phone,
-//		Status:         d.Status,
-//		Rating:         d.Rating,
-//		AcceptanceRate: d.AcceptanceRate,
-//		ZoneID:         d.ZoneID,
-//		Location:       d.Location,
-//	}
-//}
+func (d *Driver) ToResponse() *DriverResponse {
+	return &DriverResponse{
+		ID:             d.ID.Hex(),
+		Name:           d.Name,
+		Phone:          d.Phone,
+		Status:         d.Status,
+		Rating:         d.Rating,
+		AcceptanceRate: d.AcceptanceRate,
+		ZoneID:         d.ZoneID,
+		Location:       d.Location,
+	}
+}

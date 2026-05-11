@@ -1,6 +1,9 @@
 package algorithm
 
-import "math"
+import (
+	"math"
+	"sync"
+)
 
 type DriverCandidate struct {
 	DriverID       string
@@ -44,6 +47,50 @@ func FindNearestDriver(candidates []DriverCandidate, order OrderLocation) *Drive
 }
 
 // finding best driver
+func FindBestDriver(candidates []DriverCandidate, order OrderLocation) *ScoredDriver {
+	if len(candidates) == 0 {
+		return nil
+	}
+
+	// If only one driver is available, no need for goroutines.
+	// Score them directly and return.
+	if len(candidates) == 1 {
+		scored := scoreDriver(candidates[0], order)
+		return &scored
+	}
+	//// ── FAN-OUT pattern────
+	results := make(chan ScoredDriver, len(candidates))
+	var wg sync.WaitGroup
+
+	for _, candidate := range candidates {
+		c := candidate // local copy for this iteration
+
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+			scored := scoreDriver(c, order)
+			results <- scored
+		}()
+	}
+	go func() {
+		wg.Wait()      // block until all scoring goroutines call Done()
+		close(results) // signal: no more values will be sent
+	}()
+	// ── FAN-IN ───────────────────────────────────────────────
+	// Collect all scored results and find the best one.
+	var best *ScoredDriver
+	for scored := range results {
+		localScored := scored // capture for pointer safety
+
+		if best == nil || localScored.Score > best.Score {
+			best = &localScored
+		}
+	}
+	return best
+
+}
+
+// score of a driver
 func scoreDriver(candidate DriverCandidate, order OrderLocation) ScoredDriver {
 	distance := haversineDistance(
 		candidate.Latitude, candidate.Longitude,
